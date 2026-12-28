@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hb_center
+      POSTGRES_USER: hb
+      POSTGRES_PASSWORD: hb
+    ports:
+      - "5432:5432"
+    volumes:
+      - hb_pg:/var/lib/postgresql/data
+
+volumes:
+  hb_pg:
