@@ -1,0 +1,90 @@
+<?php
+
+/*
+| Permissions are the source of truth. Controllers and policies call can()
+| on these names. A future "physician" role should clone the practitioner
+| list below — no controller change required.
+*/
+
+$practitioner = [
+    'athletes.view',
+    'athletes.view_medical',
+    'athletes.create',
+    'athletes.update',
+    'athletes.update_medical',
+    'appointments.view',
+    'appointments.create',
+    'appointments.update',
+    'resources.view',
+    'care_sessions.view',
+    'care_sessions.create',
+    'care_sessions.update',
+    'care_sessions.delete',
+    'techniques.view',
+    'package_plans.view',
+    'athlete_packages.view',
+    'dashboard.view',
+];
+
+return [
+    'permissions' => [
+        'athletes.view',
+        'athletes.view_medical',
+        'athletes.create',
+        'athletes.update',
+        'athletes.update_medical',
+        'athletes.delete',
+        'athletes.export',
+        'appointments.view',
+        'appointments.create',
+        'appointments.update',
+        'appointments.delete',
+        'resources.view',
+        'resources.manage',
+        'business_hours.manage',
+        'care_sessions.view',
+        'care_sessions.create',
+        'care_sessions.update',
+        'care_sessions.delete',
+        'care_sessions.delete_any',
+        'techniques.view',
+        'techniques.manage',
+        'package_plans.view',
+        'package_plans.manage',
+        'athlete_packages.view',
+        'athlete_packages.sell',
+        'athlete_packages.cancel',
+        'payments.view',
+        'payments.create',
+        'payments.delete',
+        'services.view',
+        'services.manage',
+        'dashboard.view',
+        'dashboard.view_revenue',
+        'users.view',
+        'users.manage',
+        'audit.view',
+        'two_factor.manage',
+    ],
+
+    'roles' => [
+        'admin' => '*',
+        'practitioner' => $practitioner,
+        'secretary' => [
+            'athletes.view',
+            'athletes.create',
+            'athletes.update',
+            'appointments.view',
+            'appointments.create',
+            'appointments.update',
+            'resources.view',
+            'package_plans.view',
+            'athlete_packages.view',
+            'athlete_packages.sell',
+            'payments.view',
+            'payments.create',
+            'services.view',
+            'dashboard.view',
+        ],
+    ],
+];
